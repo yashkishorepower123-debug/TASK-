@@ -1,0 +1,1931 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>CIRCUITY | Electronics Marketplace</title>
+
+<style>
+:root {
+  --blue:#2563eb;
+  --navy:#172554;
+  --text:#172033;
+  --muted:#64748b;
+  --bg:#f5f7fb;
+  --border:#e6ebf2;
+  --white:#fff;
+  --green:#15803d;
+  --yellow:#facc15;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+a { color:inherit; text-decoration:none; }
+
+.container {
+  width:min(1320px,94%);
+  margin:auto;
+}
+
+.topbar {
+  background:#101b35;
+  color:#dbeafe;
+  padding:9px 0;
+  font-size:11px;
+}
+
+.topbar .container {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+
+header {
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:30;
+  border-bottom:1px solid var(--border);
+}
+
+.header-main {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+
+.brand {
+  font-size:27px;
+  font-weight:900;
+  color:var(--navy);
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.brand span { color:var(--blue); }
+
+.brand small {
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.searchbox {
+  flex:1;
+  display:flex;
+  border:1px solid var(--border);
+  border-radius:7px;
+  overflow:hidden;
+  background:white;
+}
+
+.searchbox:focus-within {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #2563eb12;
+}
+
+.searchbox input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:13px;
+}
+
+.searchbox button {
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:0 20px;
+  font-weight:bold;
+}
+
+.header-action {
+  background:none;
+  border:0;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.header-action span { font-size:19px; }
+
+.cart-count {
+  background:var(--yellow);
+  padding:3px 7px;
+  border-radius:20px;
+  font-size:10px;
+}
+
+.mobile-menu {
+  display:none;
+  background:white;
+  border:1px solid var(--border);
+  padding:8px;
+  border-radius:6px;
+}
+
+.catbar {
+  background:white;
+  border-bottom:1px solid var(--border);
+}
+
+.catbar-inner {
+  display:flex;
+  gap:27px;
+  overflow-x:auto;
+  padding:13px 0;
+}
+
+.catnav {
+  border:0;
+  background:none;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:bold;
+  color:#475569;
+}
+
+.catnav:hover,.catnav.active { color:var(--blue); }
+
+main { padding-bottom:30px; }
+
+.hero { padding:25px 0 15px; }
+
+.hero-panel {
+  min-height:300px;
+  border-radius:13px;
+  background:linear-gradient(115deg,#101b35,#1d4ed8);
+  color:white;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  padding:38px 7%;
+  overflow:hidden;
+}
+
+.hero-tag {
+  font-size:11px;
+  background:#ffffff20;
+  border:1px solid #ffffff40;
+  border-radius:30px;
+  padding:8px 13px;
+  display:inline-block;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-size:clamp(35px,5vw,58px);
+  line-height:1.08;
+  margin-bottom:15px;
+}
+
+.hero h1 span { color:#67e8f9; }
+
+.hero p {
+  color:#dbeafe;
+  line-height:1.7;
+  max-width:490px;
+  font-size:14px;
+  margin-bottom:22px;
+}
+
+.primary-btn {
+  background:var(--yellow);
+  color:var(--navy);
+  border:0;
+  border-radius:6px;
+  padding:13px 20px;
+  font-weight:900;
+}
+
+.hero-visual {
+  text-align:center;
+  font-size:clamp(90px,14vw,155px);
+}
+
+.benefits {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin:15px 0 25px;
+}
+
+.benefit {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+.benefit .ico { font-size:25px; }
+
+.benefit b {
+  display:block;
+  font-size:12px;
+}
+
+.benefit small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.section,.shop-section {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:24px;
+  margin:22px 0;
+}
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.section-head h2 {
+  font-size:21px;
+  color:var(--navy);
+}
+
+.section-head p {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+}
+
+.category-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:17px 7px;
+  text-align:center;
+  cursor:pointer;
+  color:var(--text);
+}
+
+.category-card:hover,.category-card.active {
+  border-color:var(--blue);
+  background:#eff6ff;
+}
+
+.category-card .icon {
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.category-card strong {
+  font-size:11px;
+  display:block;
+}
+
+.category-card small {
+  font-size:10px;
+  color:var(--muted);
+}
+
+.promo {
+  padding:18px 22px;
+  border:1px solid #dbeafe;
+  border-radius:10px;
+  background:#eff6ff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.promo strong {
+  color:var(--navy);
+  font-size:17px;
+}
+
+.promo p {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.viewall {
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:6px;
+  padding:10px 15px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.shop-tools {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.shop-tools input,.shop-tools select {
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:white;
+  outline:0;
+}
+
+.shop-tools input { flex:1; min-width:190px; }
+.shop-tools select { min-width:140px; }
+
+.shop-tools input:focus,.shop-tools select:focus {
+  border-color:var(--blue);
+}
+
+.search-hint {
+  color:var(--muted);
+  font-size:11px;
+  margin:0 0 17px;
+}
+
+.filter-chips {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.chip {
+  border:1px solid var(--border);
+  background:#f8fafc;
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:11px;
+}
+
+.chip.active {
+  background:var(--blue);
+  border-color:var(--blue);
+  color:white;
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;
+}
+
+.product-card {
+  border:1px solid var(--border);
+  border-radius:9px;
+  overflow:hidden;
+  background:white;
+  min-width:0;
+  transition:.2s;
+}
+
+.product-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 22px #0f172a0d;
+  border-color:#bfdbfe;
+}
+
+.product-image {
+  height:165px;
+  background:#fafbfc;
+  position:relative;
+  display:grid;
+  place-items:center;
+  padding:12px;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+}
+
+.fallback-icon { font-size:60px; }
+
+.wish-btn {
+  position:absolute;
+  right:9px;
+  top:9px;
+  border:0;
+  background:white;
+  border-radius:50%;
+  width:31px;
+  height:31px;
+  font-size:19px;
+  box-shadow:0 2px 7px #0002;
+}
+
+.wish-btn.selected { color:#e11d48; }
+
+.stock-label {
+  position:absolute;
+  left:8px;
+  top:8px;
+  padding:4px 6px;
+  background:#dcfce7;
+  color:#166534;
+  border-radius:4px;
+  font-size:9px;
+  font-weight:bold;
+}
+
+.stock-label.low {
+  background:#ffedd5;
+  color:#9a3412;
+}
+
+.product-content { padding:12px; }
+
+.product-category {
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  color:var(--blue);
+  font-weight:bold;
+}
+
+.product-content h3 {
+  font-size:12px;
+  line-height:1.45;
+  margin:7px 0;
+  min-height:35px;
+  color:var(--navy);
+}
+
+.product-desc {
+  font-size:10px;
+  color:var(--muted);
+  min-height:29px;
+  line-height:1.4;
+}
+
+.product-price {
+  font-size:18px;
+  font-weight:900;
+  color:var(--navy);
+  margin:10px 0 3px;
+}
+
+.old-price {
+  font-size:10px;
+  text-decoration:line-through;
+  color:#94a3b8;
+  font-weight:normal;
+  margin-left:4px;
+}
+
+.demo-label {
+  font-size:9px;
+  color:#94a3b8;
+}
+
+.product-actions {
+  display:flex;
+  gap:6px;
+  margin-top:12px;
+}
+
+.product-actions button {
+  flex:1;
+  border:0;
+  border-radius:5px;
+  padding:9px 3px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+.details-btn {
+  background:#eff6ff;
+  color:#1d4ed8;
+}
+
+.add-btn {
+  background:var(--yellow);
+  color:var(--navy);
+}
+
+.add-btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.empty-state {
+  grid-column:1/-1;
+  text-align:center;
+  padding:50px 15px;
+  color:var(--muted);
+}
+
+.empty-state h3 {
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.empty-state p {
+  font-size:12px;
+  margin-bottom:15px;
+}
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0b173bcc;
+  z-index:80;
+  justify-content:flex-end;
+}
+
+.overlay.show { display:flex; }
+
+.drawer {
+  width:min(440px,100%);
+  height:100%;
+  background:white;
+  overflow:auto;
+  padding:22px;
+}
+
+.drawer-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  padding-bottom:15px;
+}
+
+.drawer-head h2 { font-size:20px; }
+
+.close-btn,.modal-close {
+  border:0;
+  background:#f1f5f9;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  font-size:20px;
+}
+
+.cart-item {
+  display:flex;
+  gap:12px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.mini-image {
+  width:60px;
+  height:60px;
+  background:#f1f5f9;
+  display:grid;
+  place-items:center;
+  border-radius:7px;
+  font-size:26px;
+  flex-shrink:0;
+}
+
+.cart-item h4 { font-size:12px; }
+
+.cart-item p {
+  font-size:11px;
+  color:var(--muted);
+  margin:5px 0;
+}
+
+.cart-item button {
+  border:0;
+  background:none;
+  color:#dc2626;
+  font-size:10px;
+  margin-right:8px;
+}
+
+.cart-total {
+  border-top:1px solid var(--border);
+  padding-top:17px;
+  margin-top:17px;
+}
+
+.total-row {
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  margin-bottom:14px;
+}
+
+.checkout-btn {
+  width:100%;
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:6px;
+  padding:13px;
+  font-weight:bold;
+}
+
+.empty-cart {
+  text-align:center;
+  color:var(--muted);
+  padding:55px 10px;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#071326bb;
+  z-index:100;
+  padding:15px;
+  align-items:center;
+  justify-content:center;
+  overflow:auto;
+}
+
+.modal.show { display:flex; }
+
+.modal-box {
+  background:white;
+  border-radius:12px;
+  padding:24px;
+  width:min(680px,100%);
+  max-height:92vh;
+  overflow:auto;
+  position:relative;
+}
+
+.modal-close {
+  position:absolute;
+  right:13px;
+  top:13px;
+}
+
+.modal-product {
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:22px;
+  align-items:center;
+}
+
+.modal-img {
+  height:220px;
+  background:#f8fafc;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  padding:14px;
+}
+
+.modal-img img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.modal-info h2 {
+  font-size:22px;
+  margin:8px 0;
+}
+
+.modal-info p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.modal-price {
+  font-size:23px;
+  font-weight:900;
+  margin:12px 0;
+}
+
+.specs {
+  margin-top:13px;
+  border-top:1px solid var(--border);
+}
+
+.spec {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  font-size:11px;
+}
+
+.spec span { color:var(--muted); }
+
+.modal-buttons {
+  display:flex;
+  gap:8px;
+  margin-top:17px;
+}
+
+.modal-buttons button {
+  flex:1;
+  padding:12px;
+  border:0;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+.yellow-btn {
+  background:var(--yellow);
+  color:var(--navy);
+}
+
+.green-btn {
+  background:var(--green);
+  color:white;
+}
+
+footer {
+  background:#101b35;
+  color:#cbd5e1;
+  margin-top:30px;
+  padding:38px 0 20px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:25px;
+}
+
+footer h3 {
+  color:white;
+  margin-bottom:10px;
+}
+
+footer p,footer a {
+  font-size:11px;
+  line-height:2;
+  color:#cbd5e1;
+}
+
+.footer-bottom {
+  border-top:1px solid #ffffff22;
+  margin-top:25px;
+  padding-top:16px;
+  text-align:center;
+  font-size:10px;
+}
+
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--navy);
+  color:white;
+  padding:12px 19px;
+  border-radius:7px;
+  z-index:150;
+  display:none;
+  font-size:12px;
+  box-shadow:0 5px 20px #0003;
+}
+
+@media(max-width:1100px) {
+  .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .category-grid { grid-template-columns:repeat(3,1fr); }
+}
+
+@media(max-width:760px) {
+  .header-main {
+    min-height:65px;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:10px 0;
+  }
+
+  .brand { font-size:23px; }
+  .mobile-menu { display:block; }
+  .searchbox { order:5; flex-basis:100%; }
+  .header-action { font-size:11px; }
+  .catbar-inner { gap:20px; }
+  .hero-panel { min-height:275px; }
+  .hero-visual { font-size:110px; }
+  .benefits { grid-template-columns:repeat(2,1fr); }
+  .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+}
+
+@media(max-width:520px) {
+  .container { width:94%; }
+  .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .product-image { height:130px; }
+  .product-content { padding:9px; }
+  .product-content h3 { font-size:11px; }
+  .product-price { font-size:16px; }
+  .section,.shop-section { padding:14px; }
+  .section-head h2 { font-size:18px; }
+  .shop-tools { display:grid; grid-template-columns:1fr 1fr; }
+  .shop-tools input { grid-column:1/-1; min-width:0; }
+  .shop-tools select { min-width:0; width:100%; font-size:10px; }
+  .category-grid { grid-template-columns:repeat(3,1fr); gap:7px; }
+  .category-card { padding:12px 4px; }
+  .category-card .icon { font-size:25px; }
+  .category-card strong { font-size:9px; }
+  .category-card small { font-size:9px; }
+  .benefit { justify-content:flex-start; }
+  .benefit b { font-size:10px; }
+  .benefit small { font-size:9px; }
+  .hero-panel { grid-template-columns:1fr; padding:28px 7%; }
+  .hero-visual { position:absolute; right:8%; opacity:.17; }
+  .hero-copy { position:relative; z-index:2; }
+  .promo { padding:13px; }
+  .promo strong { font-size:14px; }
+  .modal-product { grid-template-columns:1fr; }
+  .modal-img { height:155px; }
+  .modal-box { padding:17px; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:350px) {
+  .product-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>⚡ CIRCUITY — Components for creators</span>
+    <span>Demo catalogue · Prices and stock are illustrative</span>
+  </div>
+</div>
+
+<header>
+  <div class="container header-main">
+    <a href="#" class="brand">CIRCU<span>ITY</span><small>TECHNOLOGY MARKETPLACE</small></a>
+
+    <div class="searchbox">
+      <input id="searchInput" type="search" placeholder="Search ESP32, Arduino, sensors, motors...">
+      <button id="searchBtn">⌕ Search</button>
+    </div>
+
+    <button class="header-action" id="wishlistOpen"><span>♡</span> Wishlist</button>
+    <button class="header-action" id="cartOpen"><span>🛒</span> Cart <b class="cart-count" id="cartCount">0</b></button>
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+  </div>
+</header>
+
+<div class="catbar">
+  <div class="container catbar-inner" id="topCategories">
+    <button class="catnav active" data-category="all">All products</button>
+    <button class="catnav" data-category="Development Boards">Development Boards</button>
+    <button class="catnav" data-category="Sensors">Sensors</button>
+    <button class="catnav" data-category="Modules">Modules</button>
+    <button class="catnav" data-category="Robotics">Robotics</button>
+    <button class="catnav" data-category="Prototyping">Prototyping</button>
+    <button class="catnav" data-category="Components">Components</button>
+  </div>
+</div>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-panel">
+      <div class="hero-copy">
+        <div class="hero-tag">🚀 THE MAKER'S MARKETPLACE</div>
+        <h1>Build something<br><span>extraordinary.</span></h1>
+        <p>Discover electronics, robotics, sensors and IoT components. Everything starts with your next big idea.</p>
+        <button class="primary-btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE PRODUCTS →</button>
+      </div>
+      <div class="hero-visual">🤖</div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="benefit"><span class="ico">⚡</span><div><b>Maker Essentials</b><small>For every project</small></div></div>
+    <div class="benefit"><span class="ico">🔬</span><div><b>STEM & Robotics</b><small>Learn by building</small></div></div>
+    <div class="benefit"><span class="ico">💬</span><div><b>Easy Enquiry</b><small>WhatsApp contact</small></div></div>
+    <div class="benefit"><span class="ico">📱</span><div><b>All Devices</b><small>Responsive store</small></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Shop by category</h2>
+        <p>Find the right part for your next invention.</p>
+      </div>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </section>
+
+  <div class="promo">
+    <div>
+      <strong>⚡ Your next project starts here!</strong>
+      <p>Explore electronics and maker components.</p>
+    </div>
+    <button class="viewall" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop now →</button>
+  </div>
+
+  <section class="shop-section" id="shop">
+    <div class="section-head">
+      <div>
+        <h2>Explore all products</h2>
+        <p>Discover components, compare and add them to your cart.</p>
+      </div>
+      <span id="resultCount" style="font-size:12px;color:#64748b"></span>
+    </div>
+
+    <div class="shop-tools">
+      <input id="catalogSearch" type="search" placeholder="🔍 Search products, models and keywords...">
+
+      <select id="sortSelect">
+        <option value="featured">Featured</option>
+        <option value="low">Price: Low to high</option>
+        <option value="high">Price: High to low</option>
+        <option value="az">Name: A to Z</option>
+      </select>
+
+      <select id="stockSelect">
+        <option value="all">All stock</option>
+        <option value="available">In stock</option>
+        <option value="low">Low stock</option>
+      </select>
+    </div>
+
+    <p class="search-hint" id="searchHint">Search by product name, model number, category or what you want to build.</p>
+
+    <div class="filter-chips" id="filterChips">
+      <button class="chip active" data-category="all">All</button>
+      <button class="chip" data-category="Development Boards">Boards</button>
+      <button class="chip" data-category="Sensors">Sensors</button>
+      <button class="chip" data-category="Modules">Modules</button>
+      <button class="chip" data-category="Robotics">Robotics</button>
+      <button class="chip" data-category="Prototyping">Prototyping</button>
+      <button class="chip" data-category="Components">Components</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Why CIRCUITY?</h2>
+        <p>A store for curious minds and creative builders.</p>
+      </div>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card"><div class="icon">🧠</div><strong>Learn</strong><small>Explore electronics</small></div>
+      <div class="category-card"><div class="icon">🛠️</div><strong>Create</strong><small>Build your ideas</small></div>
+      <div class="category-card"><div class="icon">🤖</div><strong>Innovate</strong><small>Make robotics</small></div>
+      <div class="category-card"><div class="icon">📡</div><strong>Connect</strong><small>Discover IoT</small></div>
+      <div class="category-card"><div class="icon">🔌</div><strong>Experiment</strong><small>Test circuits</small></div>
+      <div class="category-card"><div class="icon">🚀</div><strong>Build</strong><small>Go beyond</small></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 style="font-size:24px">CIRCUITY ⚡</h3>
+        <p>Your destination for electronics, robotics, IoT and maker components.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <p><a href="#shop">All products</a></p>
+        <p><a href="#shop">Categories</a></p>
+      </div>
+      <div>
+        <h3>Customer support</h3>
+        <p>Product enquiries through WhatsApp</p>
+        <p>Demo store — verify prices and stock</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> CIRCUITY. All rights reserved. · Demo prices and inventory.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="drawerOverlay">
+  <aside class="drawer">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Your Cart</h2>
+      <button class="close-btn" id="drawerClose">×</button>
+    </div>
+    <div id="drawerContent"></div>
+  </aside>
+</div>
+
+<div class="modal" id="productModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">×</button>
+
+    <div class="modal-product">
+      <div class="modal-img" id="modalImage"></div>
+
+      <div class="modal-info">
+        <span class="product-category" id="modalCategory"></span>
+        <h2 id="modalName"></h2>
+        <p id="modalDescription"></p>
+        <div class="modal-price" id="modalPrice"></div>
+        <span id="modalStock" class="stock-label"></span>
+        <div class="specs" id="modalSpecs"></div>
+
+        <div class="modal-buttons">
+          <button class="yellow-btn" id="modalAdd">Add to cart</button>
+          <button class="green-btn" id="modalEnquire">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* Keep your existing WhatsApp contact number here. */
+const WHATSAPP_NUMBER = "917544082168";
+
+const imageByCategory = {
+  "Development Boards":"https://images.unsplash.com/photo-1553406830-ef2513450d76?w=700&q=85",
+  "Sensors":"https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700&q=85",
+  "Modules":"https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=85",
+  "Robotics":"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=85",
+  "Prototyping":"https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=700&q=85",
+  "Components":"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=85"
+};
+
+const categoryInfo = [
+  ["Development Boards","🧠","Arduino, ESP32 and more"],
+  ["Sensors","📡","Measure the world"],
+  ["Modules","🔌","Useful electronics modules"],
+  ["Robotics","🤖","Motors and robot parts"],
+  ["Prototyping","🧰","Build and experiment"],
+  ["Components","⚙️","Essential circuit parts"]
+];
+
+const rawProducts = [
+["ESP32 DevKit V1","Development Boards","ESP32","Wi-Fi and Bluetooth development board.","30 GPIO (board dependent)","ESP32 board","IoT and wireless projects"],
+["ESP32-WROOM-32","Development Boards","ESP32-WROOM-32","Wireless microcontroller module.","Module dependent","ESP32 module","Embedded systems"],
+["ESP32-CAM","Development Boards","ESP32-CAM","Compact board with camera support.","Board dependent","ESP32 camera board","Camera and IoT"],
+["Arduino Uno R3","Development Boards","ATmega328P","Popular beginner microcontroller board.","14 digital, 6 analog","Uno board","Education and automation"],
+["Arduino Nano","Development Boards","ATmega328P","Compact Arduino-compatible board.","Board dependent","Nano board","Small projects"],
+["Arduino Mega 2560","Development Boards","ATmega2560","Board with many input and output pins.","54 digital, 16 analog","Mega board","Robotics"],
+["NodeMCU ESP8266","Development Boards","ESP8266","Wi-Fi development board.","Board dependent","NodeMCU board","IoT"],
+["Raspberry Pi Pico","Development Boards","RP2040","Microcontroller development board.","26 multifunction GPIO","Pico board","Embedded projects"],
+["Raspberry Pi Pico W","Development Boards","RP2040","Pico board with wireless support.","26 multifunction GPIO","Pico W board","Wireless projects"],
+["ESP32-S3 DevKit","Development Boards","ESP32-S3","Advanced development board.","Board dependent","ESP32-S3 board","IoT and embedded projects"],
+["ESP32-C3 Super Mini","Development Boards","ESP32-C3","Compact Wi-Fi and Bluetooth board.","Board dependent","C3 board","Compact IoT"],
+["STM32 Blue Pill","Development Boards","STM32F103","ARM microcontroller development board.","Board dependent","STM32 board","Embedded systems"],
+
+["HC-SR04 Ultrasonic","Sensors","HC-SR04","Distance measurement using ultrasonic waves.","4 pins","Ultrasonic sensor","Obstacle detection"],
+["PIR Motion Sensor","Sensors","HC-SR501","Detects motion using infrared radiation.","3 pins","PIR module","Motion detection"],
+["DHT11 Sensor","Sensors","DHT11","Temperature and humidity sensor.","3 or 4 pins","DHT11 module","Weather projects"],
+["DHT22 Sensor","Sensors","AM2302","Digital temperature and humidity sensor.","3 or 4 pins","DHT22 module","Environmental monitoring"],
+["BMP280 Sensor","Sensors","BMP280","Measures atmospheric pressure.","4 pins","BMP280 module","Weather stations"],
+["BME280 Sensor","Sensors","BME280","Measures temperature, humidity and pressure.","4 pins","BME280 module","Weather monitoring"],
+["LDR Light Sensor","Sensors","LDR","Detects light intensity.","2 terminals","LDR","Automatic lighting"],
+["IR Obstacle Sensor","Sensors","IR module","Detects nearby objects using infrared.","3 pins","IR sensor","Robotics"],
+["MQ-2 Gas Sensor","Sensors","MQ-2","Gas and smoke sensing module.","4 pins","MQ-2 module","Educational experiments"],
+["Soil Moisture Sensor","Sensors","Soil sensor","Measures moisture in soil.","Probe and module","Sensor set","Plant monitoring"],
+["Rain Sensor","Sensors","Rain module","Detects water on the sensing plate.","3 pins","Rain sensor","Weather projects"],
+["MPU6050 Gyroscope","Sensors","MPU6050","Accelerometer and gyroscope module.","4 pins","MPU6050 module","Motion projects"],
+["TTP223 Touch Sensor","Sensors","TTP223","Capacitive touch sensing module.","3 pins","Touch module","Touch controls"],
+
+["Relay Module 1 Channel","Modules","5V Relay","Single-channel relay module.","3 control pins","Relay module","Control experiments"],
+["Relay Module 4 Channel","Modules","4-channel","Four-channel relay module.","Input dependent","Relay board","Automation"],
+["L298N Motor Driver","Modules","L298N","Dual H-bridge motor driver.","Module dependent","Driver board","Robotics"],
+["L293D Driver","Modules","L293D","Motor driver integrated circuit.","16 pins","L293D IC","Motor control"],
+["HC-05 Bluetooth","Modules","HC-05","Bluetooth serial communication module.","6 pins","Bluetooth module","Wireless projects"],
+["NRF24L01","Modules","NRF24L01","2.4 GHz wireless transceiver.","8 pins","RF module","Wireless communication"],
+["TP4056 Charging Module","Modules","TP4056","Battery charging controller board.","Board dependent","Charging module","Battery projects"],
+["LM2596 Buck Converter","Modules","LM2596","Adjustable DC step-down converter.","Board dependent","Buck converter","Power regulation"],
+["MT3608 Boost Converter","Modules","MT3608","Adjustable DC boost converter.","Board dependent","Boost module","Power projects"],
+["OLED 0.96 Display","Modules","SSD1306","Compact OLED display.","4 pins","OLED display","Embedded displays"],
+["LCD 16x2 Display","Modules","1602","Character display module.","16 pins","LCD display","Information display"],
+["RTC DS3231","Modules","DS3231","Real-time clock module.","I2C","RTC board","Timekeeping"],
+["GPS NEO-6M","Modules","NEO-6M","GPS receiver module.","Module dependent","GPS board","Location projects"],
+["PCA9685 Servo Driver","Modules","PCA9685","16-channel PWM driver board.","I2C","PWM board","Servo projects"],
+
+["SG90 Servo Motor","Robotics","SG90","Small servo motor.","3 wires","Servo motor","Position control"],
+["MG996R Servo Motor","Robotics","MG996R","High-torque hobby servo.","3 wires","Servo motor","Robotics"],
+["TT DC Gear Motor","Robotics","TT motor","Geared DC motor.","2 wires","Gear motor","Robot cars"],
+["BO Motor","Robotics","BO motor","Small geared motor.","2 wires","BO motor","Robot vehicles"],
+["N20 Gear Motor","Robotics","N20","Compact metal gear motor.","2 wires","N20 motor","Mini robots"],
+["28BYJ-48 Stepper","Robotics","28BYJ-48","Small geared stepper motor.","5 wires","Stepper motor","Positioning"],
+["ULN2003 Driver","Robotics","ULN2003","Stepper motor driver board.","Input dependent","Driver board","Motor control"],
+["A4988 Driver","Robotics","A4988","Stepper motor driver module.","Module dependent","Driver board","Motion projects"],
+["Joystick Module","Robotics","KY-023","Two-axis joystick controller.","5 pins","Joystick module","Robot control"],
+["Robot Car Chassis","Robotics","2WD","Chassis for robot car projects.","Mechanical","Chassis set","Robotics"],
+["Robot Wheel","Robotics","65mm","Wheel for hobby robot vehicles.","Mechanical","Robot wheel","Robot cars"],
+["Mini Water Pump","Robotics","DC pump","Small DC water pump.","2 wires","Water pump","Water demonstrations"],
+
+["Breadboard 400 Point","Prototyping","400 point","Solderless breadboard.","400 tie points","Breadboard","Circuit prototyping"],
+["Breadboard 830 Point","Prototyping","830 point","Large solderless breadboard.","830 tie points","Breadboard","Circuit development"],
+["Mini Breadboard","Prototyping","Mini","Compact solderless breadboard.","Varies","Mini breadboard","Small circuits"],
+["Jumper Wires M-M","Prototyping","Male-Male","Breadboard connection wires.","Various lengths","Wire pack","Prototyping"],
+["Jumper Wires M-F","Prototyping","Male-Female","Dupont jumper wires.","Various lengths","Wire pack","Module connections"],
+["Jumper Wires F-F","Prototyping","Female-Female","Female-to-female wires.","Various lengths","Wire pack","Module connections"],
+["Perfboard","Prototyping","Universal","Perforated circuit board.","Board dependent","Perfboard","Permanent prototypes"],
+["PCB Dot Board","Prototyping","Dot PCB","Universal dot pattern circuit board.","Board dependent","PCB board","Circuit making"],
+
+["Resistor Kit","Components","Assorted","Assorted resistor values.","Various","Resistor assortment","Circuit building"],
+["Capacitor Kit","Components","Assorted","Assorted capacitor values.","Various","Capacitor assortment","Circuit building"],
+["LED Assortment","Components","LED set","LEDs in different colours.","2 pins each","LED set","Indicators"],
+["RGB LED","Components","RGB","Three-colour LED component.","4 pins","RGB LED","Lighting"],
+["Push Button","Components","Tact switch","Momentary push button.","4 legs","Push button","Input controls"],
+["Potentiometer 10K","Components","10K","Adjustable variable resistor.","3 terminals","Potentiometer","Analog control"],
+["Active Buzzer","Components","Active","Active sound buzzer.","2 pins","Buzzer","Audio alerts"],
+["NE555 Timer IC","Components","NE555","Timer integrated circuit.","8 pins","IC","Timing circuits"],
+["LM358 IC","Components","LM358","Dual operational amplifier.","8 pins","IC","Analog circuits"],
+["BC547 Transistor","Components","BC547","General purpose NPN transistor.","3 pins","Transistor","Switching"],
+["IRFZ44N MOSFET","Components","IRFZ44N","Power MOSFET transistor.","3 pins","MOSFET","Power circuits"],
+["7805 Regulator","Components","7805","5V voltage regulator.","3 pins","Regulator IC","Power circuits"]
+];
+
+const priceRanges = {
+  "Development Boards":[149,1899],
+  "Sensors":[39,799],
+  "Modules":[49,999],
+  "Robotics":[99,1499],
+  "Prototyping":[19,499],
+  "Components":[5,399]
+};
+
+const products = rawProducts.map((p,i) => {
+  const range = priceRanges[p[1]];
+
+  return {
+    id:i+1,
+    name:p[0],
+    category:p[1],
+    model:p[2],
+    description:p[3],
+    pins:p[4],
+    included:p[5],
+    uses:p[6],
+    price:range[0] + ((i*83+37)%(range[1]-range[0]+1)),
+    stock:(i*7+13)%28,
+    image:imageByCategory[p[1]]
+  };
+});
+
+let currentCategory = "all";
+let cart = [];
+let wishlist = [];
+let activeProduct = null;
+let drawerMode = "cart";
+
+const $ = id => document.getElementById(id);
+const money = n => "₹" + n.toLocaleString("en-IN");
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* -------------------------------------------------
+   SEARCH SYSTEM
+   ------------------------------------------------- */
+
+function normalize(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g," ")
+    .trim();
+}
+
+/*
+  Related words help people find products even when
+  they don't know the exact technical product name.
+*/
+const searchAliases = {
+  esp:["esp32","esp8266","esp32 cam","esp32 s3","wifi","wireless"],
+  esp32:["esp32 devkit","esp32 wroom","esp32 cam","esp32 s3"],
+  electric:["electronics","electronic","circuit","components","modules","sensors"],
+  electronics:["electronic","circuit","components","boards","modules"],
+  arduino:["uno","nano","mega","microcontroller"],
+  sensor:["sensors","ultrasonic","temperature","humidity","motion","light"],
+  sensors:["sensor","ultrasonic","temperature","humidity","motion","light"],
+  temp:["temperature","dht11","dht22","bmp280","bme280"],
+  temperature:["temp","dht11","dht22","bmp280","bme280","weather"],
+  humidity:["dht11","dht22","bme280","moisture"],
+  motor:["motors","servo","stepper","dc motor","robotics","driver"],
+  motors:["motor","servo","stepper","dc motor"],
+  robot:["robotics","motor","servo","chassis","wheel","joystick"],
+  robotics:["robot","motor","servo","chassis","wheel"],
+  wire:["wires","jumper","dupont","male female","male male"],
+  wires:["wire","jumper","dupont","breadboard"],
+  battery:["power","charging","tp4056","voltage"],
+  led:["lights","lighting","rgb","indicator"],
+  lights:["led","lighting","rgb"],
+  display:["oled","lcd","screen","ssd1306"],
+  screen:["display","oled","lcd"],
+  bluetooth:["hc05","wireless","communication"],
+  wifi:["wireless","esp32","esp8266","nodemcu"],
+  camera:["esp32 cam","esp32cam"],
+  distance:["ultrasonic","hc sr04","hcsr04"],
+  ultra:["ultrasonic","hc sr04","hcsr04"],
+  motion:["pir","infrared","obstacle"],
+  gas:["mq2","smoke"],
+  smoke:["mq2","gas"],
+  soil:["moisture","plant"],
+  light:["ldr","led","lighting"],
+  pressure:["bmp280","bme280","barometer"],
+  weather:["temperature","humidity","rain","pressure"],
+  charging:["battery","tp4056","power"],
+  voltage:["regulator","converter","power"],
+  breadboard:["prototyping","circuit","jumper"],
+  resistor:["resistors","resistance"],
+  capacitor:["capacitors"],
+  transistor:["mosfet","bc547"],
+  gps:["neo6m","location","navigation"],
+  clock:["rtc","ds3231","time"],
+  pump:["water pump","dc pump"],
+  relay:["relays","automation"],
+  touch:["ttp223","capacitive"],
+  infrared:["ir","pir","obstacle"],
+  water:["pump","rain","moisture"],
+  ic:["integrated circuit","ne555","lm358","l293d"],
+  power:["voltage","converter","regulator","battery"]
+};
+
+function getProductSearchText(product) {
+  return normalize([
+    product.name,
+    product.category,
+    product.model,
+    product.description,
+    product.pins,
+    product.included,
+    product.uses
+  ].join(" "));
+}
+
+function wordMatches(word, productText) {
+  // Direct matching: includes partial words too.
+  if (productText.includes(word)) return true;
+
+  // Check related words.
+  const related = searchAliases[word] || [];
+
+  for (const term of related) {
+    const cleanTerm = normalize(term);
+    if (cleanTerm && productText.includes(cleanTerm)) {
+      return true;
+    }
+  }
+
+  // Allow a product word to begin with the search word.
+  const productWords = productText.split(" ");
+
+  return productWords.some(productWord =>
+    productWord.startsWith(word)
+  );
+}
+
+function searchProducts(list, query) {
+  const cleanQuery = normalize(query);
+
+  if (!cleanQuery) return list;
+
+  const searchWords = cleanQuery.split(/\s+/).filter(Boolean);
+
+  return list.filter(product => {
+    const productText = getProductSearchText(product);
+
+    /*
+      All typed words must be found, but each word
+      can match a related term or a partial word.
+    */
+    return searchWords.every(word =>
+      wordMatches(word,productText)
+    );
+  });
+}
+
+function getCurrentSearch() {
+  return $("searchInput").value.trim();
+}
+
+function updateSearch(sourceId) {
+  const typedValue = $(sourceId).value;
+
+  $("searchInput").value = typedValue;
+  $("catalogSearch").value = typedValue;
+
+  renderProducts();
+}
+
+$("searchInput").addEventListener("input",() => {
+  updateSearch("searchInput");
+});
+
+$("catalogSearch").addEventListener("input",() => {
+  updateSearch("catalogSearch");
+});
+
+$("searchBtn").addEventListener("click",() => {
+  $("shop").scrollIntoView({behavior:"smooth"});
+  renderProducts();
+});
+
+$("searchInput").addEventListener("keydown",event => {
+  if (event.key === "Enter") {
+    $("shop").scrollIntoView({behavior:"smooth"});
+    renderProducts();
+  }
+});
+
+$("catalogSearch").addEventListener("keydown",event => {
+  if (event.key === "Enter") {
+    $("shop").scrollIntoView({behavior:"smooth"});
+    renderProducts();
+  }
+});
+
+/* -------------------------------------------------
+   GENERAL HELPERS
+   ------------------------------------------------- */
+
+function toast(message) {
+  const element = $("toast");
+
+  element.textContent = message;
+  element.style.display = "block";
+
+  clearTimeout(toast.timer);
+
+  toast.timer = setTimeout(() => {
+    element.style.display = "none";
+  },2200);
+}
+
+function categoryIcon(name) {
+  const item = categoryInfo.find(x => x[0] === name);
+  return item ? item[1] : "⚡";
+}
+
+function makeImage(product) {
+  return `
+    <img
+      src="${product.image}"
+      alt="${escapeHTML(product.name)}"
+      loading="lazy"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+    >
+    <span class="fallback-icon" style="display:none">
+      ${categoryIcon(product.category)}
+    </span>
+  `;
+}
+
+/* -------------------------------------------------
+   CATEGORIES
+   ------------------------------------------------- */
+
+function renderCategories() {
+  $("categoryGrid").innerHTML = categoryInfo.map(category => `
+    <button
+      class="category-card ${currentCategory === category[0] ? "active" : ""}"
+      data-cat="${category[0]}"
+    >
+      <div class="icon">${category[1]}</div>
+      <strong>${category[0]}</strong>
+      <small>${category[2]}</small>
+    </button>
+  `).join("");
+
+  $("categoryGrid").querySelectorAll("[data-cat]").forEach(button => {
+    button.onclick = () => setCategory(button.dataset.cat);
+  });
+}
+
+function setCategory(category) {
+  currentCategory = category;
+
+  document.querySelectorAll(".catnav,.chip").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === category
+    );
+  });
+
+  renderCategories();
+  renderProducts();
+}
+
+/* -------------------------------------------------
+   PRODUCT DISPLAY
+   ------------------------------------------------- */
+
+function renderProducts() {
+  const query = getCurrentSearch();
+  const stockFilter = $("stockSelect").value;
+
+  let list = searchProducts(products,query).filter(product => {
+    const categoryOK =
+      currentCategory === "all" ||
+      product.category === currentCategory;
+
+    const stockOK =
+      stockFilter === "all" ||
+      (stockFilter === "available" && product.stock > 5) ||
+      (stockFilter === "low" && product.stock > 0 && product.stock <= 5);
+
+    return categoryOK && stockOK;
+  });
+
+  const sort = $("sortSelect").value;
+
+  if (sort === "low") {
+    list.sort((a,b) => a.price-b.price);
+  }
+
+  if (sort === "high") {
+    list.sort((a,b) => b.price-a.price);
+  }
+
+  if (sort === "az") {
+    list.sort((a,b) => a.name.localeCompare(b.name));
+  }
+
+  $("resultCount").textContent = list.length + " products found";
+
+  $("searchHint").textContent = query
+    ? `Showing results for "${query}"`
+    : "Search by product name, model number, category or what you want to build.";
+
+  if (!list.length) {
+    $("productGrid").innerHTML = `
+      <div class="empty-state">
+        <h3>No matching products found</h3>
+        <p>Try a different keyword, model number or category.</p>
+        <button class="viewall" id="clearSearchButton">Clear search and filters</button>
+      </div>
+    `;
+
+    $("clearSearchButton").onclick = clearSearch;
+    return;
+  }
+
+  $("productGrid").innerHTML = list.map(product => {
+    const wished = wishlist.includes(product.id);
+
+    const status =
+      product.stock === 0 ? "Out of stock" :
+      product.stock <= 5 ? "Low stock" :
+      "In stock";
+
+    return `
+      <article class="product-card">
+        <div class="product-image">
+          <span class="stock-label ${product.stock <= 5 ? "low" : ""}">
+            ${status} · DEMO
+          </span>
+
+          ${makeImage(product)}
+
+          <button
+            class="wish-btn ${wished ? "selected" : ""}"
+            data-wish="${product.id}"
+            aria-label="Add to wishlist"
+          >
+            ${wished ? "♥" : "♡"}
+          </button>
+        </div>
+
+        <div class="product-content">
+          <span class="product-category">${escapeHTML(product.category)}</span>
+
+          <h3>${escapeHTML(product.name)}</h3>
+
+          <p class="product-desc">${escapeHTML(product.description)}</p>
+
+          <div class="product-price">
+            ${money(product.price)}
+            <span class="old-price">${money(Math.round(product.price*1.2))}</span>
+          </div>
+
+          <span class="demo-label">Illustrative demo price</span>
+
+          <div class="product-actions">
+            <button class="details-btn" data-details="${product.id}">Details</button>
+
+            <button
+              class="add-btn"
+              data-add="${product.id}"
+              ${product.stock === 0 ? "disabled" : ""}
+            >
+              ${product.stock === 0 ? "Sold out" : "Add +"}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  $("productGrid").querySelectorAll("[data-details]").forEach(button => {
+    button.onclick = () => openProduct(Number(button.dataset.details));
+  });
+
+  $("productGrid").querySelectorAll("[data-add]").forEach(button => {
+    button.onclick = () => addToCart(Number(button.dataset.add));
+  });
+
+  $("productGrid").querySelectorAll("[data-wish]").forEach(button => {
+    button.onclick = () => toggleWish(Number(button.dataset.wish));
+  });
+}
+
+function clearSearch() {
+  $("searchInput").value = "";
+  $("catalogSearch").value = "";
+  $("stockSelect").value = "all";
+  $("sortSelect").value = "featured";
+
+  setCategory("all");
+}
+
+$("sortSelect").addEventListener("change",renderProducts);
+$("stockSelect").addEventListener("change",renderProducts);
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.onclick = () => setCategory(button.dataset.category);
+});
+
+/* -------------------------------------------------
+   PRODUCT DETAILS
+   ------------------------------------------------- */
+
+function openProduct(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  activeProduct = product;
+
+  $("modalImage").innerHTML = makeImage(product);
+  $("modalCategory").textContent = product.category;
+  $("modalName").textContent = product.name;
+  $("modalDescription").textContent = product.description;
+  $("modalPrice").textContent = money(product.price) + " (demo)";
+  $("modalStock").textContent = product.stock + " units · demo stock";
+
+  $("modalSpecs").innerHTML = [
+    ["Model",product.model],
+    ["Pin information",product.pins],
+    ["What's included",product.included],
+    ["Common uses",product.uses]
+  ].map(spec => `
+    <div class="spec">
+      <span>${spec[0]}</span>
+      <strong>${escapeHTML(spec[1])}</strong>
+    </div>
+  `).join("");
+
+  $("modalAdd").disabled = product.stock === 0;
+  $("modalAdd").textContent =
+    product.stock === 0 ? "Out of stock" : "Add to cart";
+
+  $("productModal").classList.add("show");
+}
+
+function closeModal() {
+  $("productModal").classList.remove("show");
+}
+
+/* -------------------------------------------------
+   CART
+   ------------------------------------------------- */
+
+function addToCart(id) {
+  const product = products.find(item => item.id === id);
+
+  if (!product || product.stock === 0) {
+    toast("This demo item is out of stock.");
+    return;
+  }
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    if (existing.qty < product.stock) {
+      existing.qty++;
+    } else {
+      toast("Demo stock limit reached.");
+      return;
+    }
+  } else {
+    cart.push({id,qty:1});
+  }
+
+  updateCartCount();
+  toast("Added to cart!");
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCartCount();
+  renderDrawer();
+}
+
+function updateCartCount() {
+  $("cartCount").textContent = cart.reduce(
+    (total,item) => total + item.qty,0
+  );
+}
+
+/* -------------------------------------------------
+   WISHLIST
+   ------------------------------------------------- */
+
+function toggleWish(id) {
+  wishlist = wishlist.includes(id)
+    ? wishlist.filter(item => item !== id)
+    : [...wishlist,id];
+
+  renderProducts();
+
+  if (
+    drawerMode === "wishlist" &&
+    $("drawerOverlay").classList.contains("show")
+  ) {
+    renderDrawer();
+  }
+
+  toast(
+    wishlist.includes(id)
+      ? "Added to wishlist"
+      : "Removed from wishlist"
+  );
+}
+
+/* -------------------------------------------------
+   CART AND WISHLIST DRAWER
+   ------------------------------------------------- */
+
+function openDrawer(mode) {
+  drawerMode = mode;
+
+  $("drawerTitle").textContent =
+    mode === "cart" ? "Your Shopping Cart" : "Your Wishlist";
+
+  renderDrawer();
+  $("drawerOverlay").classList.add("show");
+}
+
+function renderDrawer() {
+  const ids = drawerMode === "cart"
+    ? cart.map(item => item.id)
+    : wishlist;
+
+  if (!ids.length) {
+    $("drawerContent").innerHTML = `
+      <div class="empty-cart">
+        <div style="font-size:48px">
+          ${drawerMode === "cart" ? "🛒" : "♡"}
+        </div>
+        <h3>
+          ${drawerMode === "cart"
+            ? "Your cart is empty"
+            : "Your wishlist is empty"}
+        </h3>
+        <p>Add products to get started.</p>
+      </div>
+    `;
+    return;
+  }
+
+  $("drawerContent").innerHTML = ids.map(id => {
+    const product = products.find(item => item.id === id);
+    const cartItem = cart.find(item => item.id === id);
+
+    return `
+      <div class="cart-item">
+        <div class="mini-image">${categoryIcon(product.category)}</div>
+
+        <div style="flex:1">
+          <h4>${escapeHTML(product.name)}</h4>
+          <p>${money(product.price)} · demo</p>
+
+          ${drawerMode === "cart"
+            ? `<p>Quantity: ${cartItem.qty}</p>`
+            : ""}
+
+          <button data-remove="${id}">
+            ${drawerMode === "cart"
+              ? "Remove"
+              : "Remove from wishlist"}
+          </button>
+
+          ${drawerMode === "wishlist"
+            ? `<button data-move="${id}" style="color:#2563eb">Add to cart</button>`
+            : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  $("drawerContent").querySelectorAll("[data-remove]").forEach(button => {
+    button.onclick = () => {
+      const id = Number(button.dataset.remove);
+
+      if (drawerMode === "cart") {
+        removeFromCart(id);
+      } else {
+        wishlist = wishlist.filter(item => item !== id);
+        renderProducts();
+        renderDrawer();
+      }
+    };
+  });
+
+  $("drawerContent").querySelectorAll("[data-move]").forEach(button => {
+    button.onclick = () => {
+      const id = Number(button.dataset.move);
+
+      addToCart(id);
+      wishlist = wishlist.filter(item => item !== id);
+
+      renderProducts();
+      renderDrawer();
+    };
+  });
+
+  if (drawerMode === "cart") {
+    const total = cart.reduce((sum,item) => {
+      const product = products.find(p => p.id === item.id);
+      return sum + product.price * item.qty;
+    },0);
+
+    $("drawerContent").innerHTML += `
+      <div class="cart-total">
+        <div class="total-row">
+          <span>Demo subtotal</span>
+          <span>${money(total)}</span>
+        </div>
+
+        <p style="font-size:10px;color:#94a3b8;margin-bottom:12px">
+          Illustrative total only. Confirm actual prices and availability.
+        </p>
+
+        <button class="checkout-btn" id="checkoutBtn">
+          Enquire on WhatsApp
+        </button>
+      </div>
+    `;
+
+    $("checkoutBtn").onclick = sendCartEnquiry;
+  }
+}
+
+/* -------------------------------------------------
+   WHATSAPP ENQUIRIES
+   ------------------------------------------------- */
+
+function whatsapp(message) {
+  const url =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
+function sendCartEnquiry() {
+  if (!cart.length) {
+    toast("Your cart is empty.");
+    return;
+  }
+
+  let total = 0;
+
+  const lines = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+
+    total += product.price * item.qty;
+
+    return `${product.name} x ${item.qty} — ${money(product.price)} each`;
+  });
+
+  whatsapp(
+    `Hello CIRCUITY!
+I want to enquire about these products:
+
+${lines.join("\n")}
+
+Displayed demo subtotal: ${money(total)}
+
+Please confirm actual prices and availability.`
+  );
+}
+
+function enquireProduct() {
+  if (!activeProduct) return;
+
+  const product = activeProduct;
+
+  whatsapp(
+    `Hello CIRCUITY!
+I am interested in:
+
+Product: ${product.name}
+Model: ${product.model}
+Demo price: ${money(product.price)}
+
+Please confirm the actual price and availability.`
+  );
+}
+
+/* -------------------------------------------------
+   BUTTONS AND PAGE EVENTS
+   ------------------------------------------------- */
+
+$("cartOpen").onclick = () => openDrawer("cart");
+$("wishlistOpen").onclick = () => openDrawer("wishlist");
+
+$("drawerClose").onclick = () => {
+  $("drawerOverlay").classList.remove("show");
+};
+
+$("drawerOverlay").onclick = event => {
+  if (event.target.id === "drawerOverlay") {
+    $("drawerOverlay").classList.remove("show");
+  }
+};
+
+$("modalClose").onclick = closeModal;
+
+$("productModal").onclick = event => {
+  if (event.target.id === "productModal") {
+    closeModal();
+  }
+};
+
+$("modalAdd").onclick = () => {
+  if (activeProduct) addToCart(activeProduct.id);
+};
+
+$("modalEnquire").onclick = enquireProduct;
+
+$("mobileMenu").onclick = () => {
+  $("topCategories").scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
+  });
+};
+
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") {
+    closeModal();
+    $("drawerOverlay").classList.remove("show");
+  }
+});
+
+/* -------------------------------------------------
+   START THE STORE
+   ------------------------------------------------- */
+
+$("year").textContent = new Date().getFullYear();
+
+renderCategories();
+renderProducts();
+updateCartCount();
+
+</script>
+</body>
+</html>
